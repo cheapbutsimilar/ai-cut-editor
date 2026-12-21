@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editing outputs and Premiere artifacts produced inside user projects
+ai-cut/
+*.prproj
+*.adjustments.prproj
+
+.DS_Store
+Thumbs.db

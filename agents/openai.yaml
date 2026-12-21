@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Cut Editor"
+  short_description: "Plan music or dialogue cuts and resync Premiere XML"
+  default_prompt: "Use $ai-cut-editor to plan a cut sheet for my footage, then wait for review before building Premiere XML."
