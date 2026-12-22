@@ -151,6 +151,9 @@ def plan(root, args):
         for a, b in windows
     )
     audio_len = math.floor(files[master]["audio_seconds"] * fps + 1e-5) if master else None
+    require(
+        args.duration is None or math.isfinite(args.duration * fps), "Invalid --duration seconds"
+    )
     requested = (
         round(args.duration * fps)
         if args.duration is not None

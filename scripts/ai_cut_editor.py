@@ -171,6 +171,10 @@ def run(args):
 
 
 if __name__ == "__main__":
+    # A piped console on a legacy code page may be unable to print the project path.
+    # Escape it, as stderr already does, instead of failing after the work is written.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     try:
         run(cli())
     except (
