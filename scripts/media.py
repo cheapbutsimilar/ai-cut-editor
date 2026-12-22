@@ -48,7 +48,10 @@ def rel(root, name):
 
 
 def rate(value):
-    r = Fraction(str(value))
+    try:
+        r = Fraction(str(value))
+    except ZeroDivisionError:
+        raise ValueError(f"Unsupported frame rate {value}. Use CFR media.") from None
     for base in (24, 30, 48, 60, 120):
         if abs(float(r) - base * 1000 / 1001) < 0.002:
             return Fraction(base * 1000, 1001)
@@ -111,7 +114,7 @@ def markers(root):
     path = root / "markers.csv"
     items = []
     for i, row in enumerate(table(path) if path.exists() else [], 2):
-        kind = row["kind"].strip().lower()
+        kind = (row["kind"] or "").strip().lower()  # None when the row is cut short
         require(
             kind in {"dialogue", "sfx", "silence", "beat", "hold", "title", "subtitle"},
             f"markers.csv:{i} invalid kind {kind}",

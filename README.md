@@ -187,7 +187,7 @@ The director edits **one sequence** in Premiere and exports it as **Final Cut Pr
 Run the regression suite (synthetic media, temporary projects, Premiere not required):
 
 ```bash
-python3 -B -m unittest discover -s tests -v   # 19 tests
+python3 -B -m unittest discover -s tests -v   # 49 tests
 ```
 
 Repository layout: `SKILL.md` · `references/formats.md` · `scripts/` (CLI and modules) · `tests/` · `agents/openai.yaml` · `docs/assets/` (demo GIFs).
